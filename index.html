@@ -7,6 +7,11 @@
     <title>Undangan Buka Bersama - Keluarga Hj. Rusydah</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -16,48 +21,34 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        /* Custom Blue Gradient */
         .bg-gradient-blue {
             background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
         }
 
         .hero-overlay {
-            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.5), rgba(15, 23, 42, 0.9));
+            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.3), rgba(15, 23, 42, 0.8));
         }
 
-        /* Smooth Dark Mode Transition */
-        body {
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .card-container {
-                background-color: #1e293b !important;
-                color: white !important;
-            }
-
-            .input-field {
-                background-color: #334155 !important;
-                border-color: #475569 !important;
-                color: white !important;
-            }
-
-            body {
-                background-color: #0f172a;
-            }
+        .dark .hero-overlay {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.9));
         }
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-900">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 transition-colors duration-300">
 
     <section
         class="relative h-[50vh] flex items-center justify-center text-center text-white overflow-hidden bg-blue-900">
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1542662565-7e4b66bae529?auto=format&fit=crop&q=80&w=1000"
-                class="w-full h-full object-cover opacity-40" alt="Ramadhan">
+                class="w-full h-full object-cover opacity-40 dark:hidden" alt="Ramadhan Day">
+
+            <img src="https://images.unsplash.com/photo-1519810755548-39cd217da494?auto=format&fit=crop&q=80&w=1000"
+                class="hidden dark:block w-full h-full object-cover opacity-30" alt="Ramadhan Night">
+
             <div class="absolute inset-0 hero-overlay"></div>
         </div>
 
@@ -72,7 +63,7 @@
 
     <section class="max-w-4xl mx-auto -mt-20 px-4 relative z-20">
         <div
-            class="card-container bg-white rounded-[2.5rem] shadow-2xl shadow-blue-900/20 p-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center border border-blue-100">
+            class="card-container bg-white dark:bg-slate-800 dark:text-white rounded-[2.5rem] shadow-2xl shadow-blue-900/20 p-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center border border-blue-100">
             <div class="space-y-2">
                 <div
                     class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto text-2xl text-blue-600">
@@ -98,21 +89,22 @@
     </section>
 
     <section class="max-w-lg mx-auto px-4 mt-16 mb-20">
-        <div class="card-container bg-white rounded-3xl p-8 shadow-xl border border-blue-50">
+        <div
+            class="card-container bg-white dark:bg-slate-800 dark:text-white rounded-3xl p-8 shadow-xl border border-blue-50">
             <h2 class="text-2xl font-bold text-blue-900 dark:text-white mb-6 text-center">RSVP Kehadiran</h2>
 
             <form id="rsvpForm" class="space-y-5">
                 <div>
                     <label class="block text-sm font-semibold mb-2 ml-1">Nama Lengkap</label>
                     <input type="text" id="nama" required
-                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600"
                         placeholder="Tulis namamu...">
                 </div>
 
                 <div>
                     <label class="block text-sm font-semibold mb-2 ml-1">Konfirmasi</label>
                     <select id="kehadiran"
-                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all appearance-none bg-white">
+                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all appearance-none bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600">
                         <option value="Hadir">✅ Insya Allah Hadir</option>
                         <option value="Tidak Hadir">❌ Maaf, Berhalangan</option>
                     </select>
@@ -121,7 +113,7 @@
                 <div>
                     <label class="block text-sm font-semibold mb-2 ml-1">Pesan Singkat</label>
                     <textarea id="pesan" rows="3"
-                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600"
                         placeholder="Mau bawa gorengan? Tulis di sini..."></textarea>
                 </div>
 
@@ -146,17 +138,17 @@
     </section>
 
     <footer class="max-w-xs mx-auto px-4 pb-12">
-    <div class="card-container bg-white dark:bg-slate-800 rounded-2xl py-3 px-6 shadow-sm border border-blue-50 dark:border-slate-700 text-center">
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            &copy; 2026 
-            <a href="https://www.linkedin.com/in/shofia-nabila-elfa-rahma" 
-               target="_blank" 
-               class="font-bold text-blue-600 dark:text-blue-400 hover:underline decoration-2 underline-offset-4 transition-all">
-               Shofia Nabila Elfa Rahma
-            </a>
-        </p>
-    </div>
-</footer>
+        <div
+            class="card-container bg-white dark:bg-slate-800 rounded-2xl py-3 px-6 shadow-sm border border-blue-50 dark:border-slate-700 text-center">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                &copy; 2026
+                <a href="https://www.linkedin.com/in/shofia-nabila-elfa-rahma" target="_blank"
+                    class="font-bold text-blue-600 dark:text-blue-400 hover:underline decoration-2 underline-offset-4 transition-all">
+                    Shofia Nabila Elfa Rahma
+                </a>
+            </p>
+        </div>
+    </footer>
 
     <script>
         // --- KONFIGURASI SUPABASE ---
@@ -246,7 +238,25 @@
         }
 
         fetchTamu();
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('darkIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.innerText = '🌙';
+            } else {
+                html.classList.add('dark');
+                icon.innerText = '☀️';
+            }
+        }
     </script>
+    <div class="fixed top-5 right-5 z-50">
+        <button onclick="toggleDarkMode()"
+            class="bg-white dark:bg-slate-800 p-3 rounded-full shadow-lg border border-blue-100 dark:border-slate-700">
+            <span id="darkIcon">🌙</span>
+        </button>
+    </div>
 </body>
 
 </html>
