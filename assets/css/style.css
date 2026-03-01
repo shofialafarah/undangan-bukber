@@ -1,0 +1,66 @@
+body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .bg-gradient-blue {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.3), rgba(15, 23, 42, 0.8));
+        }
+
+        .dark .hero-overlay {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.9));
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+
+        /* Custom Scrollbar untuk Daftar Tamu */
+#daftarTamu::-webkit-scrollbar {
+    width: 6px;
+}
+
+#daftarTamu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#daftarTamu::-webkit-scrollbar-thumb {
+    background-color: #3b82f6;
+    border-radius: 20px;
+}
+
+.dark #daftarTamu::-webkit-scrollbar-thumb {
+    background-color: #60a5fa;
+}
+
+/* Custom Scrollbar untuk Seluruh Halaman (Body) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #3b82f6;
+    border-radius: 20px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background-color: #60a5fa;
+}

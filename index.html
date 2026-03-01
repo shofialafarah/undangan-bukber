@@ -17,25 +17,9 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .bg-gradient-blue {
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-        }
-
-        .hero-overlay {
-            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.3), rgba(15, 23, 42, 0.8));
-        }
-
-        .dark .hero-overlay {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.9));
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 transition-colors duration-300">
@@ -45,13 +29,10 @@
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1542662565-7e4b66bae529?auto=format&fit=crop&q=80&w=1000"
                 class="w-full h-full object-cover opacity-40 dark:hidden" alt="Ramadhan Day">
-
             <img src="https://images.unsplash.com/photo-1519810755548-39cd217da494?auto=format&fit=crop&q=80&w=1000"
                 class="hidden dark:block w-full h-full object-cover opacity-30" alt="Ramadhan Night">
-
             <div class="absolute inset-0 hero-overlay"></div>
         </div>
-
         <div class="relative z-10 px-4">
             <span
                 class="bg-blue-500/30 text-blue-200 px-4 py-1 rounded-full text-sm font-semibold mb-4 inline-block backdrop-blur-md">Undangan
@@ -61,77 +42,108 @@
         </div>
     </section>
 
-    <section class="max-w-4xl mx-auto -mt-20 px-4 relative z-20">
+    <div class="max-w-xl mx-auto px-4 -mt-10 relative z-30">
         <div
-            class="card-container bg-white dark:bg-slate-800 dark:text-white rounded-[2.5rem] shadow-2xl shadow-blue-900/20 p-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center border border-blue-100">
+            class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/20 flex justify-around items-center text-center">
+            <div>
+                <span id="days" class="block text-2xl font-bold text-blue-600">00</span>
+                <span class="text-[10px] uppercase tracking-wide opacity-60">Hari</span>
+            </div>
+            <div class="text-slate-300 font-light text-2xl">:</div>
+            <div>
+                <span id="hours" class="block text-2xl font-bold text-blue-600">00</span>
+                <span class="text-[10px] uppercase tracking-wide opacity-60">Jam</span>
+            </div>
+            <div class="text-slate-300 font-light text-2xl">:</div>
+            <div>
+                <span id="minutes" class="block text-2xl font-bold text-blue-600">00</span>
+                <span class="text-[10px] uppercase tracking-wide opacity-60">Menit</span>
+            </div>
+            <div class="text-slate-300 font-light text-2xl">:</div>
+            <div>
+                <span id="seconds" class="block text-2xl font-bold text-blue-600">00</span>
+                <span class="text-[10px] uppercase tracking-wide opacity-60">Detik</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="max-w-4xl mx-auto mt-8 px-4 relative z-20">
+        <div
+            class="bg-white dark:bg-slate-800 rounded-[2.5rem] shadow-2xl p-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center border border-blue-100 dark:border-slate-700">
             <div class="space-y-2">
                 <div
-                    class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto text-2xl text-blue-600">
-                    📅</div>
+                    class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto text-2xl text-blue-600 dark:text-blue-400">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
                 <h3 class="font-bold text-blue-900 dark:text-blue-400">Tanggal</h3>
                 <p class="text-sm opacity-80">Sabtu, 15 Maret 2026</p>
             </div>
-            <div class="space-y-2 border-y md:border-y-0 md:border-x border-blue-50 py-4 md:py-0">
+
+            <div class="space-y-2 border-y md:border-y-0 md:border-x border-blue-50 dark:border-slate-700 py-4 md:py-0">
                 <div
-                    class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto text-2xl text-blue-600">
-                    ⏰</div>
+                    class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto text-2xl text-blue-600 dark:text-blue-400">
+                    <i class="fas fa-clock"></i>
+                </div>
                 <h3 class="font-bold text-blue-900 dark:text-blue-400">Waktu</h3>
                 <p class="text-sm opacity-80">18.30 WITA - Selesai</p>
             </div>
-            <div class="space-y-2">
+
+            <div class="space-y-4">
                 <div
-                    class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto text-2xl text-blue-600">
-                    📍</div>
-                <h3 class="font-bold text-blue-900 dark:text-blue-400">Lokasi</h3>
-                <p class="text-sm opacity-80 leading-relaxed">Jl. Perwira No. 17, Martapura</p>
+                    class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto text-2xl text-blue-600 dark:text-blue-400">
+                    <i class="fas fa-house-chimney"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-blue-900 dark:text-blue-400">Lokasi</h3>
+                    <p class="text-sm font-bold">Rumah Hj. Rusydah</p>
+                    <p class="text-[11px] opacity-70 italic mt-1 leading-tight">Kumpul bareng di rumah lama ya!</p>
+                </div>
+                <a href="https://maps.app.goo.gl/DzGjXiWywsQ9Qz1k9" target="_blank"
+                    class="inline-flex items-center justify-center gap-2 w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-md">
+                    <i class="fas fa-map-location-dot"></i> Buka Google Maps
+                </a>
             </div>
         </div>
     </section>
 
     <section class="max-w-lg mx-auto px-4 mt-16 mb-20">
-        <div
-            class="card-container bg-white dark:bg-slate-800 dark:text-white rounded-3xl p-8 shadow-xl border border-blue-50">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-xl border border-blue-50 dark:border-slate-700">
             <h2 class="text-2xl font-bold text-blue-900 dark:text-white mb-6 text-center">RSVP Kehadiran</h2>
-
             <form id="rsvpForm" class="space-y-5">
                 <div>
                     <label class="block text-sm font-semibold mb-2 ml-1">Nama Lengkap</label>
                     <input type="text" id="nama" required
-                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600"
+                        class="w-full px-5 py-4 rounded-2xl ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600"
                         placeholder="Tulis namamu...">
                 </div>
-
                 <div>
                     <label class="block text-sm font-semibold mb-2 ml-1">Konfirmasi</label>
                     <select id="kehadiran"
-                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all appearance-none bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600">
+                        class="w-full px-5 py-4 rounded-2xl ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600 appearance-none">
                         <option value="Hadir">✅ Insya Allah Hadir</option>
                         <option value="Tidak Hadir">❌ Maaf, Berhalangan</option>
                     </select>
                 </div>
-
                 <div>
                     <label class="block text-sm font-semibold mb-2 ml-1">Pesan Singkat</label>
                     <textarea id="pesan" rows="3"
-                        class="input-field w-full px-5 py-4 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600"
+                        class="w-full px-5 py-4 rounded-2xl ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white dark:bg-slate-700 dark:text-white dark:ring-slate-600"
                         placeholder="Mau bawa gorengan? Tulis di sini..."></textarea>
                 </div>
-
                 <button type="submit" id="btnKirim"
                     class="w-full bg-gradient-blue text-white font-bold py-5 rounded-2xl transition duration-300 transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-blue-500/40">
-                    Kirim Konfirmasi
+                    <i class="fa-solid fa-paper-plane"></i> Kirim Konfirmasi
                 </button>
             </form>
         </div>
     </section>
 
     <section class="max-w-lg mx-auto px-4 mb-20">
-        <div class="card-container bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-lg border dark:border-slate-700">
-            <h3 class="text-xl font-bold text-blue-900 dark:text-blue-400 mb-6 flex items-center gap-2">
-                <span>👥</span> Daftar Tamu (RSVP)
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-lg border dark:border-slate-700">
+            <h3 class="text-xl font-bold text-blue-900 dark:text-blue-400 mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-user-group text-blue-600 dark:text-blue-400"></i> Daftar Tamu (RSVP)
             </h3>
-
-            <div id="daftarTamu" class="space-y-4 max-h-[400px] overflow-y-auto pr-2 text-sm">
+            <div id="daftarTamu" class="space-y-4 max-h-[400px] overflow-y-auto pr-2 text-sm scroll-smooth">
                 <p class="text-center text-slate-400 italic">Memuat daftar tamu...</p>
             </div>
         </div>
@@ -139,124 +151,32 @@
 
     <footer class="max-w-xs mx-auto px-4 pb-12">
         <div
-            class="card-container bg-white dark:bg-slate-800 rounded-2xl py-3 px-6 shadow-sm border border-blue-50 dark:border-slate-700 text-center">
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                &copy; 2026
-                <a href="https://www.linkedin.com/in/shofia-nabila-elfa-rahma" target="_blank"
-                    class="font-bold text-blue-600 dark:text-blue-400 hover:underline decoration-2 underline-offset-4 transition-all">
-                    Shofia Nabila Elfa Rahma
-                </a>
-            </p>
+            class="bg-white dark:bg-slate-800 rounded-2xl py-3 px-6 shadow-sm border border-blue-50 dark:border-slate-700 text-center">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">© 2026 <a href="#" target="_blank"
+                    class="font-bold text-blue-600 dark:text-blue-400 hover:underline">Shofia Nabila Elfa Rahma</a></p>
         </div>
     </footer>
 
-    <script>
-        // --- KONFIGURASI SUPABASE ---
-        const SUPABASE_URL = 'https://exrkvpgbnqsuyaqobcob.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_FTvE_uFf4R3Z3AudqOkB0A_lP9IuorK';
-
-        // Gunakan nama unik agar tidak bentrok dengan library
-        const mySupabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        const form = document.getElementById('rsvpForm');
-        const btnKirim = document.getElementById('btnKirim');
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            Swal.fire({
-                title: 'Sedang mengirim...',
-                allowOutsideClick: false,
-                didOpen: () => { Swal.showLoading(); }
-            });
-
-            const nama = document.getElementById('nama').value;
-            const kehadiran = document.getElementById('kehadiran').value;
-            const pesan = document.getElementById('pesan').value;
-
-            try {
-                const { error } = await mySupabase
-                    .from('undangan-bukber')
-                    .insert([{ nama, kehadiran, pesan }]);
-
-                if (error) throw error;
-
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Terkirim!',
-                    text: `Sampai jumpa, ${nama}!`,
-                    confirmButtonColor: '#3b82f6'
-                });
-
-                form.reset();
-
-                fetchTamu();
-
-            } catch (err) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Gagal!',
-                    text: err.message
-                });
-            }
-        });
-
-        async function fetchTamu() {
-            const listContainer = document.getElementById('daftarTamu');
-
-            try {
-                const { data, error } = await mySupabase
-                    .from('undangan-bukber')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
-                if (error) throw error;
-
-                if (data.length === 0) {
-                    listContainer.innerHTML = '<p class="text-center text-slate-400">Belum ada tamu yang mengisi.</p>';
-                    return;
-                }
-
-                listContainer.innerHTML = '';
-                data.forEach(tamu => {
-                    const item = document.createElement('div');
-                    item.className = "p-4 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-100 dark:border-slate-600";
-                    item.innerHTML = `
-                <div class="flex justify-between items-start mb-1">
-                    <span class="font-bold text-blue-700 dark:text-blue-300">${tamu.nama}</span>
-                    <span class="text-[10px] px-2 py-1 rounded-md ${tamu.kehadiran === 'Hadir' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">
-                        ${tamu.kehadiran}
-                    </span>
-                </div>
-                <p class="text-slate-500 dark:text-slate-400 italic">"${tamu.pesan || '-'}"</p>
-            `;
-                    listContainer.appendChild(item);
-                });
-            } catch (err) {
-                listContainer.innerHTML = `<p class="text-red-500 text-center">Gagal memuat daftar tamu.</p>`;
-            }
-        }
-
-        fetchTamu();
-
-        function toggleDarkMode() {
-            const html = document.documentElement;
-            const icon = document.getElementById('darkIcon');
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                icon.innerText = '🌙';
-            } else {
-                html.classList.add('dark');
-                icon.innerText = '☀️';
-            }
-        }
-    </script>
-    <div class="fixed top-5 right-5 z-50">
+    <div class="fixed top-5 right-5 z-50 flex flex-col gap-3">
         <button onclick="toggleDarkMode()"
             class="bg-white dark:bg-slate-800 p-3 rounded-full shadow-lg border border-blue-100 dark:border-slate-700">
             <span id="darkIcon">🌙</span>
         </button>
     </div>
+
+    <div class="fixed bottom-5 left-5 z-50">
+        <button onclick="toggleMusic()" id="musicBtn"
+            class="bg-white dark:bg-slate-800 p-3 rounded-full shadow-lg border border-blue-100 dark:border-slate-700 animate-bounce">
+            <i id="musicIcon"
+                class="fa-solid fa-music text-blue-600 dark:text-blue-400 w-6 h-6 flex items-center justify-center"></i>
+        </button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="assets/music/arabic-ramadan.mp3" type="audio/mp3">
+    </audio>
+
+    <script src="assets/js/script.js"></script>
 </body>
 
 </html>
