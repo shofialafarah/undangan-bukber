@@ -1,66 +1,185 @@
 body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
-        }
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
 
-        .bg-gradient-blue {
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-        }
+.bg-gradient-blue {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+}
 
-        .hero-overlay {
-            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.3), rgba(15, 23, 42, 0.8));
-        }
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 58, 138, 0.3),
+    rgba(15, 23, 42, 0.8)
+  );
+}
 
-        .dark .hero-overlay {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.9));
-        }
+.dark .hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.4),
+    rgba(15, 23, 42, 0.9)
+  );
+}
 
-        @keyframes spin-slow {
-            from {
-                transform: rotate(0deg);
-            }
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
 
-            to {
-                transform: rotate(360deg);
-            }
-        }
+  to {
+    transform: rotate(360deg);
+  }
+}
 
-        .animate-spin-slow {
-            animation: spin-slow 3s linear infinite;
-        }
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
 
-        /* Custom Scrollbar untuk Daftar Tamu */
+/* Custom Scrollbar untuk Daftar Tamu */
 #daftarTamu::-webkit-scrollbar {
-    width: 6px;
+  width: 6px;
 }
 
 #daftarTamu::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 #daftarTamu::-webkit-scrollbar-thumb {
-    background-color: #3b82f6;
-    border-radius: 20px;
+  background-color: #3b82f6;
+  border-radius: 20px;
 }
 
 .dark #daftarTamu::-webkit-scrollbar-thumb {
-    background-color: #60a5fa;
+  background-color: #60a5fa;
 }
 
 /* Custom Scrollbar untuk Seluruh Halaman (Body) */
 ::-webkit-scrollbar {
-    width: 6px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: #3b82f6;
-    border-radius: 20px;
+  background-color: #3b82f6;
+  border-radius: 20px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-    background-color: #60a5fa;
+  background-color: #60a5fa;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+/* ============================ Animasi Fade Up ======================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(15px); /* Mulai dari bawah sedikit */
+  animation: bounceInLetter 0.5s ease-out forwards;
+}
+
+/* ============================ Animasi Bounce Ketik ======================================== */
+@keyframes bounceInLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1);
+  }
+  80% {
+    transform: translateY(5px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================ Animasi Fade In ======================================== */
+@keyframes fadeInSub {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-sub {
+  animation: fadeInSub 1s ease-out forwards;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: scale(0.3);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal-on-scroll.show {
+  opacity: 1;
+  transform: scale(1);
+}
+/* ============================ Animasi Blur ======================================== */
+.reveal-blur {
+  filter: blur(15px);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 1s ease-out;
+}
+
+.reveal-blur.show {
+  filter: blur(0px);
+  opacity: 1;
+  transform: scale(1);
 }

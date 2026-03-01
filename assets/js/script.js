@@ -161,3 +161,72 @@ function toggleMusic() {
 }
 
 fetchTamu();
+// ============================ Animasi Blur ========================================
+const blurObserverOptions = {
+  threshold: 0.5,
+};
+
+const blurObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    } else {
+      entry.target.classList.remove("show");
+    }
+  });
+}, blurObserverOptions);
+
+document.querySelectorAll(".reveal-blur").forEach((el) => {
+  blurObserver.observe(el);
+});
+
+// ============================ Animasi Teks Mengetik ========================================
+const teksJudul = "Buka Bersama";
+const teksSubjudul = "Keluarga Hj. Rusydah";
+
+const judulEl = document.getElementById("judul");
+const subjudulEl = document.getElementById("subjudul");
+
+const kecepatanKetik = 150;
+
+function ketikJudul() {
+  judulEl.innerHTML = "";
+
+  [...teksJudul].forEach((huruf, index) => {
+    const span = document.createElement("span");
+    span.classList.add("letter");
+    span.innerHTML = huruf === " " ? "&nbsp;" : huruf;
+
+    span.style.animationDelay = `${index * kecepatanKetik}ms`;
+
+    judulEl.appendChild(span);
+  });
+
+  const totalWaktuKetik = teksJudul.length * kecepatanKetik;
+  setTimeout(ketikSubjudul, totalWaktuKetik + 500);
+}
+
+// ============================ Animasi Fade In ========================================
+function ketikSubjudul() {
+  subjudulEl.textContent = teksSubjudul;
+  subjudulEl.classList.add("animate-fade-in-sub");
+}
+
+window.addEventListener("load", ketikJudul);
+
+const observerOptions = {
+  root: null,
+  threshold: 0.2,
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll(".reveal-on-scroll").forEach((el) => {
+  observer.observe(el);
+});
