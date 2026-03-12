@@ -110,7 +110,7 @@ function toggleDarkMode() {
 }
 
 // Countdown Logic
-const targetDate = new Date("March 15, 2026 18:30:00").getTime();
+const targetDate = new Date("2026-03-13T18:30:00+08:00").getTime();
 setInterval(() => {
   const now = new Date().getTime();
   const distance = targetDate - now;
@@ -230,3 +230,10 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal-on-scroll").forEach((el) => {
   observer.observe(el);
 });
+
+// Ambil elemen marquee
+const marquee = document.getElementById("marqueeContent");
+const satuKalimat = marquee.innerHTML;
+
+// Ulangi kalimatnya sebanyak 10 kali (atau lebih) supaya panjang banget
+marquee.innerHTML = satuKalimat.repeat(10);
